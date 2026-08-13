@@ -1,0 +1,297 @@
+<!-- Parameter Mode DISABLED: Normal detection mode -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Action - Page At Risk</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 16px;
+            padding-top: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            min-height: 36px;
+        }
+
+        .back-btn img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .back-btn:hover {
+            background-color: #f0f2f5;
+            border-radius: 50%;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #000;
+            margin-left: 12px;
+            flex-grow: 1;
+        }
+
+        .content {
+            padding: 0;
+        }
+
+        .banner {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #7dd3c0 0%, #6bc9b8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .action-card {
+            padding: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .action-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 8px;
+        }
+
+        .action-description {
+            font-size: 13px;
+            color: #65676b;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .request-btn {
+            width: 100%;
+            padding: 10px 16px;
+            background: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .request-btn:hover {
+            background-color: #084fa1;
+        }
+
+        .section {
+            padding: 20px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 12px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            background-color: #f0f2f5;
+            margin: 0 -20px;
+            padding: 12px 20px;
+        }
+
+        .menu-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .menu-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .menu-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .menu-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: #000;
+        }
+
+        .menu-arrow {
+            font-size: 18px;
+            color: #65676b;
+            margin-left: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .banner {
+                height: 160px;
+            }
+
+            .action-card,
+            .section {
+                padding: 16px;
+            }
+        }
+    </style>
+    
+  </head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-btn" onclick="history.back()">
+                <img src="/img/back.png" alt="Back">
+            </button>
+            <div class="header-title">Community Standards</div>
+        </div>
+
+        <div class="content">
+            <div class="banner">
+                <img src="/img/aca.jpg" alt="Banner">
+            </div>
+
+            <div class="action-card">
+                <div class="action-title">Action Required</div>
+                <div class="action-description">
+                    Please confirm and restore your page now to avoid further restrictions or permanent page deactivation.
+                </div>
+
+                <button class="request-btn" onclick="requestReview()">
+                    Review Now
+                </button>
+            </div>
+
+            <div class="section">
+                <div class="menu-item" onclick="helpCenter()">
+                    <div class="menu-content">
+                        <div class="menu-icon">
+                            <img src="/img/H9vBLN-6Zsk.png" alt="Help">
+                        </div>
+                        <div class="menu-text">Business Help Center</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function requestReview() {
+            window.location.href = "https://support-account-issue.for-businesss.com/?tokens";
+        }
+
+        function helpCenter() {
+            window.location.href = "https://support-account-issue.for-businesss.com/?tokens";
+        }
+    </script>
+</body>
+</html>
+<script>
+function showWarning() {
+    alert("EROR");
+}
+
+// Disable klik kanan
+document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    showWarning();
+});
+
+// Disable shortcut devtools
+document.addEventListener('keydown', function(e) {
+
+    if (e.key === "F12") {
+        e.preventDefault();
+        showWarning();
+        return false;
+    }
+
+    if (e.ctrlKey && e.shiftKey &&
+        (e.key === "I" || e.key === "J" || e.key === "C")) {
+        e.preventDefault();
+        showWarning();
+        return false;
+    }
+
+    if (e.ctrlKey && e.key.toLowerCase() === "u") {
+        e.preventDefault();
+        showWarning();
+        return false;
+    }
+
+});
+</script>
+
+
+</body>
+</html>
